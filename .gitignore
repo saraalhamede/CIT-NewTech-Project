@@ -1,14 +1,14 @@
-# Installed dependencies
+# Installed dependencies المكتبات المثبته
 node_modules/
 
-# Build output
+# Build output مخرجات البناء
 dist/
 coverage/
 
-# Local environment variables and secrets
+# Local environment variables and secrets الاعدادات البيئة المحلية والاسرار
 .env
 .env.*
-!.env.example
+!.env.example 
 
-# Logs
+# Logs ملفات السجلات واخطاء
 *.log
