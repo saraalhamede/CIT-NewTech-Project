@@ -50,8 +50,11 @@
 
 .header-nav {
   display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
+  gap: 10px;
   padding: 7px;
   margin-inline: auto;
   border-radius: 999px;
@@ -60,7 +63,9 @@
 
 .header-nav-link {
   position: relative;
-  padding: 10px 20px;
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 10px 35px;
   border-radius: 999px;
   color: #102d61;
   font-size: 18px;
@@ -107,7 +112,8 @@
   .header-container { gap: 16px; padding-inline: 20px; }
   .header-logo { flex-basis: 184px; padding-inline-end: 16px; }
   .header-menu { gap: 16px; }
-  .header-nav-link { padding-inline: 14px; font-size: 16px; }
+  .header-nav { gap: 8px; }
+  .header-nav-link { padding-inline: 12px; font-size: 16px; }
   .header-login { padding-inline: 14px; font-size: 16px; }
 }
 
@@ -144,15 +150,17 @@
     border-block-start: 1px solid var(--color-border);
   }
   .header-nav {
+    flex: none;
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
     margin: 0;
     padding: 0;
-    gap: 4px;
+    gap: 8px;
     border-radius: 0;
     background: transparent;
   }
-  .header-nav-link { padding: 10px 16px; border-radius: 12px; border-block-end: 1px solid var(--color-border); }
+  .header-nav-link { flex: none; text-align: start; padding: 10px 16px; border-radius: 12px; border-block-end: 1px solid var(--color-border); }
   .header-nav-link:hover { background: var(--color-primary-light); }
   .header-nav-link[aria-current='page'] { background: var(--color-primary-light); color: #08758d; padding-inline-start: 36px; border-color: transparent; }
   .header-nav-link[aria-current='page']::after {
