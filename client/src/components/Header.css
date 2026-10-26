@@ -6,9 +6,9 @@
 }
 
 .header-container {
-  max-width: 1320px;
+  width: 100%;
   min-height: 112px;
-  margin-inline: auto;
+  margin-inline: 0;
   padding-inline: 24px;
   display: flex;
   align-items: center;
