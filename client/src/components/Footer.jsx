@@ -2,7 +2,7 @@ import {useState} from 'react';
 import './Footer.css';
 import logo from '../assets/madar-logo.png';
 
-const FooterInfo ={
+const footerInfo ={
     phone:"",
     whatsapp:"",
     location:"",
@@ -58,7 +58,17 @@ function FooterLink({href, children,className='',external=false,label}) {  /* Co
             </span>
             )
         }
-       
+        return (
+            <a
+                href={href}
+                className={className}
+                aria-label={label}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+            >
+                {children}
+            </a>
+        );
     }
 
     function FooterSection({id, title, isOpen, onToggle, children}) { /* Component to render a collapsible section in the footer. It takes an id, title, isOpen state, onToggle function, and children content. */
@@ -87,3 +97,141 @@ function FooterLink({href, children,className='',external=false,label}) {  /* Co
     </section>
         )
     }
+    export default function Footer() {
+  const [openSection, setOpenSection] = useState(null)
+
+  function toggleSection(section) {
+    setOpenSection((current) => (
+      current === section ? null : section
+    ))
+  }
+
+  const socialLinks = [
+    { name: 'instagram', label: 'إنستغرام' },
+    { name: 'facebook', label: 'فيسبوك' },
+    { name: 'youtube', label: 'يوتيوب' },
+  ]
+
+  return (
+    <footer className="footer" dir="rtl">
+      <div className="footer-container">
+        <a
+          className="footer-logo"
+          href="/"
+          aria-label="مدار للتعلّم — الرئيسية"
+        >
+          <img src={logo} alt="مدار للتعلّم" />
+        </a>
+
+        <div className="footer-grid">
+          <FooterSection
+            id="footer-contact"
+            title="تواصل معنا"
+            isOpen={openSection === 'contact'}
+            onToggle={() => toggleSection('contact')}
+          >
+            <FooterLink
+              href={footerInfo.phone ? `tel:${footerInfo.phone}` : ''}
+              className="footer-contact-link"
+            >
+              <FooterIcon name="phone" />
+              <bdi dir="ltr">{footerInfo.phone || '000-000-0000'}</bdi>
+            </FooterLink>
+
+            <FooterLink
+              href={footerInfo.whatsapp}
+              className="footer-whatsapp"
+              external
+            >
+              <FooterIcon name="whatsapp" />
+              <span>تواصل عبر واتساب</span>
+            </FooterLink>
+          </FooterSection>
+
+          <FooterSection
+            id="footer-location"
+            title="موقع المركز"
+            isOpen={openSection === 'location'}
+            onToggle={() => toggleSection('location')}
+          >
+            <p className="footer-address">
+              <FooterIcon name="pin" />
+              <span>عنوان تجريبي للمركز</span>
+            </p>
+
+            <FooterLink
+              href={footerInfo.location}
+              className="footer-text-link"
+              external
+            >
+              <span>عرض الموقع على الخريطة</span>
+              <FooterIcon name="external" />
+            </FooterLink>
+          </FooterSection>
+
+          <FooterSection
+            id="footer-links"
+            title="روابط تهمّك"
+            isOpen={openSection === 'links'}
+            onToggle={() => toggleSection('links')}
+          >
+            <FooterLink
+              href={footerInfo.services}
+              className="footer-text-link"
+            >
+              خدمات المركز
+            </FooterLink>
+
+            <FooterLink
+              href={footerInfo.policy}
+              className="footer-text-link"
+            >
+              سياسة المركز
+            </FooterLink>
+          </FooterSection>
+
+          <section className="footer-social-section">
+            <h2 className="footer-section-heading">تابعونا</h2>
+
+            <div className="footer-social-links">
+              {socialLinks.map(({ name, label }) => (
+                <FooterLink
+                  key={name}
+                  href={footerInfo[name]}
+                  className="footer-social-link"
+                  label={label}
+                  external
+                >
+                  <FooterIcon name={name} />
+                </FooterLink>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="footer-bottom">
+          <p className="footer-copyright">
+            © مدار للتعلّم — 2026
+          </p>
+
+          <p className="footer-demo">
+            نسخة تجريبية — جميع البيانات وهمية
+          </p>
+
+          <p className="footer-credit">
+            <span>صُنع بواسطة</span>
+
+            <FooterLink
+              href={footerInfo.portfolio}
+              className="footer-text-link"
+              external
+            >
+              <span>سارة الحميدي</span>
+              <FooterIcon name="external" />
+            </FooterLink>
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
