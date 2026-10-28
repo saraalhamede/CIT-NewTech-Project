@@ -1,5 +1,6 @@
 import './App.css'
 import Header from './components/Header'
+import Footer from './components/Footer'
 function App() {
  return (
    <div className="App">
@@ -7,6 +8,7 @@ function App() {
      <main>
       <h1>مرحبا بك في منصة مدار للتعلم</h1>
      </main>
+     <Footer/>
    </div>
  )
 }
